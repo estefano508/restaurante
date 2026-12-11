@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://org.edu/clientes/soap"
+           xmlns:tns="http://org.edu/clientes/soap"
+           elementFormDefault="qualified">
+    <xs:element name="registrarClienteRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="cedula" type="xs:string"/>
+                <xs:element name="nombreCompleto" type="xs:string"/>
+                <xs:element name="correo" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="registrarClienteResponse" type="tns:clienteSoap"/>
+    <xs:element name="obtenerClienteRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="obtenerClienteResponse" type="tns:clienteSoap"/>
+    <xs:element name="listarClientesRequest">
+        <xs:complexType>
+            <xs:sequence/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="listarClientesResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="cliente" type="tns:clienteSoap" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:complexType name="clienteSoap">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+            <xs:element name="cedula" type="xs:string"/>
+            <xs:element name="nombreCompleto" type="xs:string"/>
+            <xs:element name="correo" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+</xs:schema>
